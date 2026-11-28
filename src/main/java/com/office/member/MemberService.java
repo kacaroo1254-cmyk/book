@@ -2,6 +2,7 @@ package com.office.member;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 public class MemberService {
 	
@@ -59,6 +60,38 @@ public class MemberService {
 		
 		return result;
 		
+	}
+
+
+	public MemberDto getMemberInfo(HttpServletRequest request, HttpServletResponse response) {
+		
+		HttpSession session = request.getSession(false);
+		String mem_id = (String) session.getAttribute("signinedId");
+		
+		MemberDto memberDto = memberDao.selectMemberDtoByMemId(mem_id);
+		
+		return memberDto;
+	}
+
+
+	public int modifyConfirm(HttpServletRequest request, HttpServletResponse response) {
+
+		HttpSession session = request.getSession(false);
+		
+		if (session == null || session.getAttribute("signinedId") == null) {
+			return 0;
+		}
+		
+		String mem_id = (String) session.getAttribute("signinedId");
+		String mem_pw = request.getParameter("mem_pw");
+		String mem_mail = request.getParameter("mem_mail");
+		String mem_phone = request.getParameter("mem_phone");
+		
+		MemberDto memberDto = new MemberDto(mem_id, mem_pw, mem_mail, mem_phone);
+		
+		int result = memberDao.updateMember(memberDto);
+		
+		return result;
 	}
 	
 	

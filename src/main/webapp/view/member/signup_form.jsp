@@ -18,7 +18,7 @@
 	
 		<div class="section_wrap">
 		
-			<h1>로그인</h1>
+			<h1>회원가입</h1>
 			
 			<form 
 			action="${pageContext.request.contextPath}/signup_confirm.mem" 

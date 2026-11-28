@@ -20,13 +20,17 @@
 			<c:choose>
 			
 				<c:when test="${signinedId != null}">
-					<h2>로그인 성공</h2>
-					<p>로그인에 성공했습니다.</p>
+					<div class="result-message result-success">
+						<h2>로그인 성공</h2>
+						<p>로그인에 성공했습니다.</p>
+					</div>
 				</c:when>
 				
 				<c:otherwise>
-					<h2>로그인 실패</h2>
-					<p>아이디 또는 비밀번호가 일치하지 않습니다.</p>
+					<div class="result-message result-failure">
+						<h2>로그인 실패</h2>
+						<p>아이디 또는 비밀번호가 일치하지 않습니다.</p>
+					</div>
 				</c:otherwise>
 				
 			</c:choose>

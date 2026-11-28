@@ -20,13 +20,17 @@
 			<c:choose>
 			
 				<c:when test="${signupResult > 0}">
-					<h2>회원가입 성공</h2>
-					<p>회원가입에 성공했습니다.</p>
+					<div class="result-message result-success">
+						<h2>회원가입 성공</h2>
+						<p>회원가입에 성공했습니다.</p>
+					</div>
 				</c:when>
 				
 				<c:otherwise>
-					<h2>회원가입 실패</h2>
-					<p>회원가입에 실패 하였습니다.</p>
+					<div class="result-message result-failure">
+						<h2>회원가입 실패</h2>
+						<p>회원가입에 실패하였습니다.</p>
+					</div>
 				</c:otherwise>
 			</c:choose>
 			

@@ -88,6 +88,47 @@ public class MemberController extends HttpServlet {
 			request.getSession().invalidate();
 			
 			nextPage = "/";
+			break;
+		
+		case "/modify.mem":
+			
+			HttpSession session = request.getSession(false);
+			
+			if (session == null || session.getAttribute("signinedId") == null) {
+				nextPage = generateView("/signin_form");
+				break;
+			}
+			
+			memberService = new MemberService(new MemberDao());
+			MemberDto memberDto = memberService.getMemberInfo(request, response);
+			
+			request.setAttribute("memberDto", memberDto);
+			
+			nextPage = generateView("/modify_form");
+			
+			break;
+		
+		case "/modify_confirm.mem":
+			
+			memberService = new MemberService(new MemberDao());
+			int modifyResult = memberService.modifyConfirm(request, response);
+			
+			if (modifyResult > 0) {
+				System.out.println("[MemberController] modify_success");
+				
+			} else {
+				System.out.println("[MemberController] modify_fail");
+				
+			}
+			
+			request.setAttribute("modifyResult", modifyResult);
+			
+			nextPage = generateView("/modify_result");
+			
+			break;
+			
+			
+			
 			
 		}
 		
