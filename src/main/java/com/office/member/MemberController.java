@@ -81,8 +81,14 @@ public class MemberController extends HttpServlet {
 			
 			nextPage = generateView("/signup_result");
 			
-			
 			break;
+			
+		case "/signout.mem":
+			
+			request.getSession().invalidate();
+			
+			nextPage = "/";
+			
 		}
 		
 		RequestDispatcher dispatcher = request.getRequestDispatcher(nextPage);

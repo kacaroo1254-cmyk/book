@@ -19,7 +19,7 @@
 		
 			<c:choose>
 			
-				<c:when test="${resultForSigninConfirm == 1}">
+				<c:when test="${signinedId != null}">
 					<h2>로그인 성공</h2>
 					<p>로그인에 성공했습니다.</p>
 				</c:when>
@@ -28,6 +28,7 @@
 					<h2>로그인 실패</h2>
 					<p>아이디 또는 비밀번호가 일치하지 않습니다.</p>
 				</c:otherwise>
+				
 			</c:choose>
 			
 			
